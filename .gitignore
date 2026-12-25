@@ -1,0 +1,11 @@
+.env
+*.env
+venv/
+__pycache__/
+*.pyc
+*.sql
+*.log
+.pytest_cache/
+filelist.txt
+app_backup.py
+static/uploads/
