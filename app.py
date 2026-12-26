@@ -40,8 +40,8 @@ if not app.config["SECRET_KEY"]:
     raise RuntimeError("FLASK_SECRET_KEY is missing from .env")
 
 app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = False
+app.config["SESSION_COOKIE_SAMESITE"] = "None"
+app.config["SESSION_COOKIE_SECURE"] = True
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=3650)
 app.config["SESSION_REFRESH_EACH_REQUEST"] = True
 
@@ -49,7 +49,8 @@ CORS(
     app,
     origins=[
         "http://127.0.0.1:5500",
-        "http://localhost:5500"
+        "http://localhost:5500",
+        "https://smartcivic-frontend-production.up.railway.app"
     ],
     supports_credentials=True
 )
